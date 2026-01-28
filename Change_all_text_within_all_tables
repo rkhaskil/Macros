@@ -1,0 +1,26 @@
+Option Explicit
+
+Sub SetAllTableTextToConsolas()
+    Dim tbl As Table
+    Dim rng As Range
+
+    If ActiveDocument.Tables.Count = 0 Then Exit Sub
+
+    Application.ScreenUpdating = False
+
+    For Each tbl In ActiveDocument.Tables
+        Set rng = tbl.Range
+        
+        ' Optional: keep the end-of-table marker out of the formatting
+        ' (not strictly required, but avoids occasional odd formatting behavior)
+        rng.End = rng.End - 1
+
+        With rng.Font
+            .Name = "Consolas"
+            ' Optional: uncomment if you want to force a specific size
+            ' .Size = 10
+        End With
+    Next tbl
+
+    Application.ScreenUpdating = True
+End Sub
